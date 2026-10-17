@@ -17,7 +17,7 @@ su mainuser -c 'brew update'
 
 echo "\n\nUPDATING PACKAGES…"
 apt upgrade -y
-su mainuser -c 'brew upgrade --greedy'
+su mainuser -c 'brew upgrade --greedy -y'
 
 echo "\n\nCLEANING UP…"
 apt clean
