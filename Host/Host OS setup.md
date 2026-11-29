@@ -15,7 +15,7 @@ Clone the this repository:
 `git clone --depth 1 https://github.com/Stannieman/HomeCloud`
 
 Clone the *Armbian build* repository:  
-`git clone --depth 1 --branch v26.5.1 https://github.com/armbian/build`  
+`git clone --depth 1 --branch v26.11 https://github.com/armbian/build`  
 The *--branch* parameter should be set to the branch of the desired *Armbian* version.
 
 Add the image customization files to the build framework:  
@@ -23,7 +23,7 @@ Add the image customization files to the build framework:
 
 Build the image:  
 `docker run --rm --privileged multiarch/qemu-user-static --reset -p yes &&`  
-`./build/compile.sh homecloud REVISION=26.5.1 RELEASE=trixie`  
+`./build/compile.sh homecloud REVISION=26.11.3 RELEASE=trixie`  
 The *REVISION* parameter should be set to the desired *Armbian* version.  
 The *RELEASE* parameter should be set to the desired *Debian* version.
 
