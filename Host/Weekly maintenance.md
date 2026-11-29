@@ -4,7 +4,7 @@
 First check that the automatic snapshots are still being made.  
 `sudo zfs list -t snapshot -o name,creation`
 
-Then sync the backup drive using the instructions from [ZFS management.md](<./ZFS management.md>).
+Then sync the backup drive using the instructions from [Storage management.md](<./Storage management.md>).
 
 For convenience you can use the backup script for this.  
 `sudo HomeCloud/Host/backup.sh`  
@@ -25,9 +25,8 @@ If the kernel is updated then also *zfs-dkms* needs to be reinstalled.
 This will recompile the *ZFS* kernel module for the new kernel.  
 `sudo apt reinstall zfs-dkms -y`
 
-For convenience you can use the update scripts for this.  
-`sudo HomeCloud/Host/updatePreReboot.sh`  
-`sudo HomeCloud/Host/updatePostReboot.sh`
+For convenience you can use the update script for this.  
+`sudo HomeCloud/Host/update.sh`
 
 Mount the storage and start the components:  
 `sudo HomeCloud/Host/start.sh`  

@@ -15,57 +15,24 @@ CheckArgument() {
 	done
 }
 
-WaitForZfsResilver() {
-	echo "\n\nWAITING FOR RESILVER TO FINISH…"
-	local status="$(zpool status storage)"
-	while [ $(echo "$status" | grep -c "scan: resilver in progress since ") != 0 ]
+WaitForZfsOperation() {
+	echo "\n\nWAITING FOR $1 TO FINISH…"
+	while [ $(zpool status storage | grep -c "$2") != 0 ]
 	do
-		echo "WAITING FOR RESILVER TO FINISH…"
+		echo "WAITING FOR $1 TO FINISH…"
 		sleep 10
-		status="$(zpool status storage)"
 	done
 }
 
-CheckZfsResilverResult() {
-	#Wait because zpool status does not show correct status immediately after resilver is done.
+VerifyZfsOperation() {
+	#Wait because zpool status does not show correct status immediately after the operation is done.
 	sleep 5
-	local status="$(zpool status storage)"
-	if [ $(echo "$status" | grep -c "scan: resilvered .* in .* with 0 errors on ") = 0 ]
+	if [ $(zpool status storage | grep -c "$2") = 0 ]
 	then
-		Error=1
+		echo "\n\nERROR: ZFS $1 DID NOT COMPLETE WITHOUT ERRORS!"
+		exit
 	fi
-}
-
-WaitForZfsScrub() {
-	echo "\n\nWAITING FOR SCRUB TO FINISH…"
-	local status="$(zpool status storage)"
-	while [ $(echo "$status" | grep -c "scan: scrub in progress since ") != 0 ]
-	do
-		echo "WAITING FOR SCRUB TO FINISH…"
-		sleep 10
-		status="$(zpool status storage)"
-	done
-}
-
-CheckZfsScrubResult() {
-	#Wait because zpool status does not show correct status immediately after scrub is done.
-	sleep 5
-	local status="$(zpool status storage)"
-	if [ $(echo "$status" | grep -c "scan: scrub repaired 0B in .* with 0 errors on ") = 0 ]
-	then
-		Error=1
-	fi
-}
-
-WaitForTrim() {
-	echo "\n\nWAITING FOR TRIM TO FINISH…"
-	local status="$(zpool status storage)"
-	while [ $(echo "$status" | grep -c "(trimming)") != 0 ]
-	do
-		echo "WAITING FOR TRIM TO FINISH…"
-		sleep 10
-		status="$(zpool status storage)"
-	done
+	echo "\n\nZFS $1 WAS OK!"
 }
 
 Arguments=$@
@@ -88,14 +55,8 @@ cryptsetup --type luks2 --allow-discards open /dev/sdb encryptedsdb
 echo "\n\nATTACHING BACKUP DRIVE TO ZFS POOL…"
 zpool online storage encryptedsdb
 
-WaitForZfsResilver
-CheckZfsResilverResult
-if [ $Error ]
-then
-	echo "\n\nERROR: ZFS RESILVER DID NOT COMPLETE WITHOUT ERRORS!"
-	exit
-fi
-echo "\n\nZFS RESILVER WAS OK!"
+WaitForZfsOperation RESILVER "scan: resilver in progress since "
+VerifyZfsOperation RESILVER "scan: resilvered .* in .* with 0 errors on "
 
 CheckArgument -t
 if [ $HasArgument -eq 1 ]
@@ -105,19 +66,13 @@ then
 
 	echo "\n\nTRIMMING DRIVES…"
 	zpool trim storage encryptedsda
-	WaitForTrim
+	WaitForZfsOperation TRIM "(trimming)"
 
 	echo "\n\nATTACHING BACKUP DRIVE TO ZFS POOL…"
 	zpool online storage encryptedsdb
 
-	WaitForZfsResilver
-	CheckZfsResilverResult
-	if [ $Error ]
-	then
-		echo "\n\nERROR: ZFS RESILVER DID NOT COMPLETE WITHOUT ERRORS!"
-		exit
-	fi
-	echo "\n\nZFS RESILVER WAS OK!"
+	WaitForZfsOperation RESILVER "scan: resilver in progress since "
+	VerifyZfsOperation RESILVER "scan: resilvered .* in .* with 0 errors on "
 fi
 
 CheckArgument -s
@@ -125,14 +80,8 @@ if [ $HasArgument -eq 1 ]
 then
 	echo "\n\nSCRUBBING ZFS POOL…"
 	zpool scrub storage
-	WaitForZfsScrub
-	CheckZfsScrubResult
-	if [ $Error ]
-	then
-		echo "\n\nERROR: ZFS SCRUB DID NOT COMPLETE WITHOUT ERRORS!"
-		exit
-	fi
-	echo "\n\nZFS SCRUB WAS OK!"
+	WaitForZfsOperation SCRUB "scan: scrub in progress since "
+	VerifyZfsOperation SCRUB "scan: scrub repaired 0B in .* with 0 errors on "
 fi
 
 echo "\n\nDETACHING BACKUP DRIVE FROM ZFS POOL…"

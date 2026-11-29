@@ -4,11 +4,6 @@ set -e
 # Prevent the partition from expanding to the full available space.
 echo 4294967296B > /root/.rootfs_resize
 
-# Set the hostname.
-echo 'server' > /etc/hostname
-printf "\n127.0.0.1 server\n" >> /etc/hosts
-sed -i '/^$/d' /etc/hosts
-
 # Adjust fancontrol configuration for Noctua fan.
 sed -i '/^MINTEMP=.*$/d' /etc/fancontrol
 sed -i '/^MAXTEMP=.*$/d' /etc/fancontrol

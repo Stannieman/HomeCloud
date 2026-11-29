@@ -23,7 +23,7 @@ echo "\n\nCLEANING UP…"
 apt clean
 su mainuser -c 'brew autoremove'
 su mainuser -c 'brew cleanup'
-rm -rf ~/Library/Caches/Homebrew/downloads
+rm -rf ~/.cache/Homebrew/downloads
 
 echo "\n\nREBOOTING…"
 reboot
