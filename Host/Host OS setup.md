@@ -8,6 +8,9 @@ Install the required tools:
 `sudo usermod -aG docker $USER &&`  
 `sudo systemctl restart systemd-binfmt`
 
+Ensure QEMU is set up correctly:
+`docker run --privileged --rm tonistiigi/binfmt --install arm64`
+
 Clone the this repository:  
 `git clone --depth 1 https://github.com/Stannieman/HomeCloud`
 
