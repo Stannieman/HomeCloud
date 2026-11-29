@@ -53,7 +53,6 @@ Update, remove and add packages:
 `sudo apt update &&`  
 `sudo apt remove armbian-config -y &&`  
 `sudo apt upgrade -y &&`  
-`sudo apt install zfs-dkms -y &&`  
 `sudo apt autoremove -y`
 
 Install Homebrew:  

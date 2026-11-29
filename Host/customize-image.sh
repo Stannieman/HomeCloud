@@ -22,7 +22,7 @@ sed -i '/^$/d' /etc/fancontrol
 # Add and remove packages.
 apt update
 apt remove -y alsa-utils btrfs-progs debsums dosfstools fake-hwclock kbd libcaca0 man-db nano rsync wget wireguard-tools wireless-regdb wpasupplicant
-apt install -y cryptsetup git hdparm vim zfsutils-linux
+apt install -y cryptsetup git hdparm vim zfsutils-linux zfs-dkms
 apt autoremove -y
 apt clean
 
