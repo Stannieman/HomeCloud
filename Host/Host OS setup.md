@@ -8,9 +8,6 @@ Install the required tools:
 `sudo usermod -aG docker $USER &&`  
 `sudo systemctl restart systemd-binfmt`
 
-Ensure QEMU is set up correctly:
-`docker run --privileged --rm tonistiigi/binfmt --install arm64`
-
 Clone the this repository:  
 `git clone --depth 1 https://github.com/Stannieman/HomeCloud`
 
@@ -22,7 +19,7 @@ Add the image customization files to the build framework:
 `mkdir -p ./build/userpatches && cp ./HomeCloud/Host/customize-image.sh ./build/userpatches && cp ./HomeCloud/Host/config-homecloud.conf.sh ./build/userpatches`
 
 Build the image:  
-`docker run --rm --privileged multiarch/qemu-user-static --reset -p yes &&`  
+`docker run --rm --privileged tonistiigi/binfmt --install arm64 &&`  
 `./build/compile.sh homecloud REVISION=26.11.3 RELEASE=trixie`  
 The *REVISION* parameter should be set to the desired *Armbian* version.  
 The *RELEASE* parameter should be set to the desired *Debian* version.
