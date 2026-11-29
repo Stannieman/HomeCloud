@@ -37,7 +37,7 @@ rm /etc/cron.*/apt-compat # Automatic package updates.
 rm /etc/cron.*/dpkg # Backup dpkg database.
 rm /etc/cron.*/debsums # Verifies integrity of installed packages.
 rm /etc/cron.*/man-db # Updates man database.
-rm /etc/cron.*/armbian-quotes # Refreshes message of the day on SSH login prompt.
+rm /etc/cron.*/armbian-featured # Refreshes message of the day on SSH login prompt.
 rm /etc/cron.*/zfsutils-linux # Trims and scrubs ZFS, we do this ourself.
 rm /etc/cron.*/armbian-updates # Automatic package updates.
 rm /etc/cron.*/armbian-check-battery # Shuts down when battery is low.
