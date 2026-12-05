@@ -20,8 +20,8 @@ Add the image customization files to the build framework:
 
 Build the image:  
 `docker run --rm --privileged tonistiigi/binfmt --install arm64 &&`  
-`./build/compile.sh homecloud REVISION=26.11.3 RELEASE=trixie`  
-The *REVISION* parameter should be set to the desired *Armbian* version.  
+`./build/compile.sh homecloud REVISION=26.11.5 RELEASE=trixie`  
+The *REVISION* parameter should be set to the latest non-trunk release published at [*armbian/ci* releases](https://github.com/armbian/ci/releases). The *Armbian* repository serves packages with that same version, so using an older one makes the installed system immediately show a kernel update.  
 The *RELEASE* parameter should be set to the desired *Debian* version.
 
 After the build finishes the image will be in `./build/output/images`.
