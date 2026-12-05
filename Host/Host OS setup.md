@@ -15,8 +15,8 @@ Clone the *Armbian build* repository:
 `git clone --depth 1 --branch v26.11 https://github.com/armbian/build`  
 The *--branch* parameter should be set to the branch of the desired *Armbian* version.
 
-Add the image customization file to the build framework:  
-`mkdir -p ./build/userpatches && cp ./HomeCloud/Host/config-homecloud.conf.sh ./build/userpatches`
+Add the image customization files to the build framework:  
+`mkdir -p ./build/userpatches/extensions && cp ./HomeCloud/Host/config-homecloud.conf.sh ./build/userpatches && cp ./HomeCloud/Host/homecloud-customize.sh ./build/userpatches/extensions`
 
 Build the image:  
 `docker run --rm --privileged tonistiigi/binfmt --install arm64 &&`  
